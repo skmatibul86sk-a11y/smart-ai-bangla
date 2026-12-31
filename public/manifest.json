@@ -1,0 +1,10 @@
+{
+  "name": "SMART AI BANGLA",
+  "short_name": "SMART AI",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0d0c19",
+  "theme_color": "#17152f",
+  "description": "বাংলা, हिन्दी ও English AI সহকারী",
+  "icons": []
+}

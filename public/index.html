@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17152f">
+  <meta name="description" content="SMART AI BANGLA — বাংলা, हिन्दी ও English AI সহকারী">
+  <link rel="manifest" href="/manifest.json">
+  <title>SMART AI BANGLA</title>
+  <style>
+    :root{--bg:#0d0c19;--panel:#17162a;--panel2:#211f39;--text:#f6f4ff;--muted:#aaa6c2;--accent:#8b7cff;--line:#302d4b}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#29234d 0,#0d0c19 55%);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;min-height:100vh}
+    .wrap{max-width:1050px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}
+    .brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#8b7cff,#45c8d8);display:grid;place-items:center;font-size:24px;font-weight:800;color:#100e20}
+    h1{font-size:19px;margin:0;letter-spacing:.3px}.sub{font-size:12px;color:var(--muted)}select,button,textarea{font:inherit}
+    select{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:10px;border-radius:12px}
+    .hero{padding:26px 0 18px}.eyebrow{color:#b8afff;font-size:13px;font-weight:700}.hero h2{font-size:clamp(28px,5vw,45px);line-height:1.15;margin:9px 0}.hero p{color:var(--muted);max-width:620px;margin:0}
+    .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}.tool{border:1px solid var(--line);background:linear-gradient(145deg,#201d3a,#151426);border-radius:17px;padding:15px;text-align:left;color:var(--text);cursor:pointer;min-height:105px}.tool.active{border-color:var(--accent);box-shadow:0 0 0 1px #8b7cff44}.tool b{display:block;margin:8px 0 3px}.tool small{color:var(--muted)}.ico{font-size:22px}
+    .chat{border:1px solid var(--line);background:#141326dd;border-radius:20px;overflow:hidden}.chathead{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.status{font-size:12px;color:#8ee0b0}.messages{padding:18px;min-height:220px;max-height:420px;overflow:auto;display:flex;flex-direction:column;gap:12px}.bubble{padding:13px 15px;border-radius:15px;max-width:88%;white-space:pre-wrap;line-height:1.55}.bot{background:var(--panel2);align-self:flex-start}.user{background:#5146a7;align-self:flex-end}.composer{padding:14px;border-top:1px solid var(--line)}textarea{width:100%;resize:vertical;min-height:75px;border:1px solid var(--line);background:#0f0e1d;color:var(--text);border-radius:13px;padding:13px;outline:none}.actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}.hint{font-size:11px;color:var(--muted)}.send{border:0;background:linear-gradient(120deg,#8b7cff,#5b9bff);color:white;border-radius:12px;padding:11px 22px;font-weight:700;cursor:pointer}.send:disabled{opacity:.5;cursor:wait}.foot{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+    @media(max-width:650px){.wrap{padding:15px}.tools{grid-template-columns:repeat(2,1fr)}.top{align-items:flex-start}.bubble{max-width:95%}.hero{padding-top:12px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="logo">✦</div><div><h1>SMART AI BANGLA</h1><div class="sub">Your multilingual AI assistant</div></div></div>
+    <select id="language" aria-label="Language"><option value="বাংলা">বাংলা</option><option value="Hindi">हिन्दी</option><option value="English">English</option></select>
+  </header>
+  <section class="hero">
+    <div class="eyebrow">✦ THINK SMARTER • CREATE FASTER</div>
+    <h2>আপনার কাজের স্মার্ট AI সহকারী</h2>
+    <p>প্রশ্ন করুন, লেখালেখি করুন, ভিডিওর স্ক্রিপ্ট বানান অথবা ব্যবসার জন্য নতুন আইডিয়া তৈরি করুন।</p>
+  </section>
+  <section class="tools" aria-label="AI tools">
+    <button class="tool active" data-tool="chat"><span class="ico">💬</span><b>AI Chat</b><small>যেকোনো প্রশ্নের উত্তর</small></button>
+    <button class="tool" data-tool="writing"><span class="ico">✍️</span><b>AI Writing</b><small>চিঠি, পোস্ট ও লেখা</small></button>
+    <button class="tool" data-tool="youtube"><span class="ico">▶️</span><b>YouTube Script</b><small>ভিডিওর গল্প ও স্ক্রিপ্ট</small></button>
+    <button class="tool" data-tool="business"><span class="ico">🛍️</span><b>Business Assistant</b><small>দোকানের প্রচার ও আইডিয়া</small></button>
+    <button class="tool" data-tool="translation"><span class="ico">🌐</span><b>Translation</b><small>তিন ভাষায় অনুবাদ</small></button>
+    <button class="tool" data-tool="caption"><span class="ico">✨</span><b>Social Caption</b><small>Facebook ও Instagram</small></button>
+  </section>
+  <section class="chat">
+    <div class="chathead"><b id="toolTitle">💬 AI Chat</b><span class="status">● Ready</span></div>
+    <div class="messages" id="messages"><div class="bubble bot">নমস্কার! আমি SMART AI BANGLA। কীভাবে আপনাকে সাহায্য করতে পারি?</div></div>
+    <div class="composer">
+      <textarea id="prompt" maxlength="5000" placeholder="এখানে আপনার প্রশ্ন বা কাজ লিখুন..."></textarea>
+      <div class="actions"><span class="hint">সর্বোচ্চ ৫,০০০ অক্ষর</span><button class="send" id="send">পাঠান ↗</button></div>
+    </div>
+  </section>
+  <div class="foot">SMART AI BANGLA · Version 1.0 prototype · AI responses may need verification.</div>
+</div>
+<script>
+  let selectedTool = "chat";
+  const titles = {chat:"💬 AI Chat",writing:"✍️ AI Writing",youtube:"▶️ YouTube Script",business:"🛍️ Business Assistant",translation:"🌐 Translation",caption:"✨ Social Caption"};
+  const messages = document.getElementById("messages"), promptBox = document.getElementById("prompt"), send = document.getElementById("send");
+  document.querySelectorAll(".tool").forEach(btn => btn.addEventListener("click", () => {
+    document.querySelectorAll(".tool").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active"); selectedTool = btn.dataset.tool;
+    document.getElementById("toolTitle").textContent = titles[selectedTool];
+    const hints = {chat:"এখানে আপনার প্রশ্ন লিখুন...",writing:"কী লিখতে চান? যেমন: দোকানের বিজ্ঞাপন...",youtube:"কোন বিষয়ের YouTube স্ক্রিপ্ট চান?",business:"আপনার ব্যবসা সম্পর্কে লিখুন...",translation:"যে লেখাটি অনুবাদ করতে চান তা লিখুন...",caption:"কোন ছবি বা পোস্টের জন্য ক্যাপশন চান?"};
+    promptBox.placeholder = hints[selectedTool];
+  }));
+  function addBubble(text, cls){const el=document.createElement("div");el.className="bubble "+cls;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;return el;}
+  async function ask(){
+    const message=promptBox.value.trim(); if(!message) return;
+    addBubble(message,"user");promptBox.value="";send.disabled=true;send.textContent="অপেক্ষা করুন…";
+    const waiting=addBubble("উত্তর তৈরি হচ্ছে…","bot");
+    try{
+      const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,language:document.getElementById("language").value,tool:selectedTool})});
+      const data=await r.json(); waiting.textContent=data.answer||data.error||"কোনো উত্তর পাওয়া যায়নি।";
+    }catch(e){waiting.textContent="সার্ভারের সঙ্গে যোগাযোগ করা যাচ্ছে না। ইন্টারনেট ও সার্ভার পরীক্ষা করুন।";}
+    finally{send.disabled=false;send.textContent="পাঠান ↗";}
+  }
+  send.addEventListener("click",ask);
+  promptBox.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();ask();}});
+  if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
+</script>
+</body>
+</html>
